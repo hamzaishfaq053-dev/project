@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>study notes</title>
+    <link rel="stylesheet" href="style4.css">
+</head>
+<body>
+    
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>🎓 StudyFlow</h1>
+            <p>Smart Study Planner</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index4.html">🏠 Dashboard</a>
+           
+            <a href="studynotes.html" class="active">📚 Study Notes</a>
+           
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <section class="welcome-banner">
+            <div class="welcome-content">
+                <h2>My Study Notes 📚</h2>
+                <p>Keep all your study notes organized.</p>
+            </div>
+        </section>
+
+        <section class="statistics-grid">
+
+            <article class="stat-card purple">
+                <div class="stat-icon">📘</div>
+                <div>
+                    <h3>Computer Networks</h3>
+                    <p>12 Notes</p>
+                </div>
+            </article>
+
+            <article class="stat-card green">
+                <div class="stat-icon">📗</div>
+                <div>
+                    <h3>Database</h3>
+                    <p>8 Notes</p>
+                </div>
+            </article>
+
+            <article class="stat-card orange">
+                <div class="stat-icon">📙</div>
+                <div>
+                    <h3>Web Development</h3>
+                    <p>10 Notes</p>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="dashboard-card">
+
+            <h2>Recent Notes</h2>
+
+<form id="notesForm">
+
+    <h3>Add New Study Note</h3>
+
+    <label for="noteTitle">Note Title</label>
+    <input
+        type="text"
+        id="noteTitle"
+        placeholder="Enter note title"
+        required
+    >
+
+    <label for="noteSubject">Subject</label>
+    <input
+        type="text"
+        id="noteSubject"
+        placeholder="Enter subject"
+        required
+    >
+
+    <label for="noteContent">Note Details</label>
+    <textarea
+        id="noteContent"
+        placeholder="Write your study notes here..."
+        rows="5"
+        required
+    ></textarea>
+
+    <button type="submit">+ Save Note</button>
+
+</form>
+
+<div id="notesMessage"></div>
+            <div id="notesList">
+    <!-- Notes will load from Python database -->
+</div>
+
+        </section>
+
+        <footer class="footer">
+            StudyFlow © 2026 | Study Notes
+        </footer>
+
+    </main>
+
+</div>
+<script src="script4.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow | Settings</title>
+    <link rel="stylesheet" href="settings.css">
+    <script src="settings.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>📚 StudyFlow</h2>
+        <p class="side-subtitle">Smart Student Planner</p>
+
+        <nav>
+            <a href="index4.html">🏠 Dashboard</a>
+            <a href="task.html">✓ Tasks</a>
+            <a href="timetable.html">📅 Timetable</a>
+            <a href="assignment.html">📝 Assignments</a>
+            <a href="Examination.html">🎓 Examinations</a>
+            <a href="studynote.html">📖 Study Notes</a>
+            <a href="analytics.html">📊 Analytics</a>
+            <a href="settings.html" class="active">⚙️ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="index4.html">← Back to Dashboard</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h1>Settings ⚙️</h1>
+                <p>Customize your StudyFlow experience</p>
+            </div>
+
+            <a href="index4.html" class="back-btn">Dashboard</a>
+        </header>
+
+        <!-- PROFILE -->
+        <section class="settings-card">
+            <div class="section-heading">
+                <span>👤</span>
+                <div>
+                    <h2>Profile Settings</h2>
+                    <p>Manage your personal information</p>
+                </div>
+            </div>
+
+            <form id="profileForm">
+
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName"
+                    placeholder="Enter your name">
+
+                <label for="studentEmail">Email Address</label>
+                <input type="email" id="studentEmail"
+                    placeholder="Enter your email">
+
+                <label for="studentCourse">Course / Degree</label>
+                <input type="text" id="studentCourse"
+                    placeholder="Example: BS Information Technology">
+
+                <button type="submit" class="primary-btn">
+                    Save Profile
+                </button>
+
+            </form>
+            <p id="profileMessage" class="message"></p>
+        </section>
+
+        <!-- APPEARANCE -->
+        <section class="settings-card">
+
+            <div class="section-heading">
+                <span>🎨</span>
+                <div>
+                    <h2>Appearance</h2>
+                    <p>Choose your preferred display theme</p>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Dark Mode</h3>
+                    <p>Change between light and dark appearance</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="darkModeToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="settings-card">
+
+            <div class="section-heading">
+                <span>🔔</span>
+                <div>
+                    <h2>Notifications</h2>
+                    <p>Control your study reminders</p>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Enable Notifications</h3>
+                    <p>Turn your StudyFlow notifications on or off</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="notificationToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+        </section>
+
+        <!-- STUDY GOALS -->
+        <section class="settings-card">
+
+            <div class="section-heading">
+                <span>🎯</span>
+                <div>
+                    <h2>Study Goals</h2>
+                    <p>Set your daily study target</p>
+                </div>
+            </div>
+
+            <label for="dailyGoal">Daily Study Goal (Hours)</label>
+
+            <input type="number" id="dailyGoal"
+                min="1" max="24" value="4">
+
+            <button type="button" id="saveGoal"
+                class="primary-btn">
+                Save Study Goal
+            </button>
+
+            <p id="goalMessage" class="message"></p>
+
+        </section>
+
+        <!-- DATA MANAGEMENT -->
+        <section class="settings-card">
+
+            <div class="section-heading">
+                <span>💾</span>
+                <div>
+                    <h2>Data Management</h2>
+                    <p>Protect and manage your StudyFlow data</p>
+                </div>
+            </div>
+
+            <div class="data-actions">
+
+                <div class="data-item">
+                    <div>
+                        <h3>Download Backup</h3>
+                        <p>Save your tasks, reminders and settings</p>
+                    </div>
+                    <button id="backupButton" class="primary-btn">
+                        Export Data
+                    </button>
+                </div>
+
+                <div class="data-item">
+                    <div>
+                        <h3>Restore Backup</h3>
+                        <p>Import a previously downloaded backup</p>
+                    </div>
+
+                    <input type="file" id="restoreFile"
+                        accept=".json,application/json">
+
+                    <button id="restoreButton" class="secondary-btn">
+                        Restore Data
+                    </button>
+                </div>
+
+                <div class="data-item danger-area">
+                    <div>
+                        <h3>Reset StudyFlow Data</h3>
+                        <p>Delete saved StudyFlow tasks and settings</p>
+                    </div>
+
+                    <button id="resetButton" class="danger-btn">
+                        Reset Data
+                    </button>
+                </div>
+
+            </div>
+
+            <p id="dataMessage" class="message"></p>
+
+        </section>
+
+        <footer>
+            <p>StudyFlow © 2026 | Smart Study. Better Results.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

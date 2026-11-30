@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow - Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #7041d8, #a78bfa);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            background: white;
+            width: 330px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #33333340;
+        }
+
+        h1 {
+            text-align: center;
+            color: #7041d8;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #7041d8;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #5125a8;
+        }
+
+        .message {
+            color: red;
+            font-size: 14px;
+        }
+
+        a {
+            color: #7041d8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>StudyFlow</h1>
+        <p>Welcome Back! Login to Continue</p>
+
+        <form id="loginForm">
+
+            <input type="email" id="email"
+                placeholder="Email Address" required>
+
+            <input type="password" id="password"
+                placeholder="Password" required>
+
+            <button type="submit">Login</button>
+
+            <p class="message" id="message"></p>
+
+        </form>
+
+        <p>Don't have an account?
+            <a href="signup.html">Sign Up</a>
+        </p>
+
+    </div>
+
+   <script>
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    try {
+        const response = await fetch("/api/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({email, password})
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            localStorage.setItem("studyFlowCurrentUser", JSON.stringify({
+                name: result.name,
+                email: email
+            }));
+
+            alert("Login Successful! Welcome to StudyFlow.");
+            window.location.href = "/index4.html";
+
+        } else {
+            message.textContent = result.message;
+        }
+
+    } catch (error) {
+        message.textContent = "Server connection failed. Please try again.";
+    }
+});
+</script>

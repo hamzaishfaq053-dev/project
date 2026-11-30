@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow - Sign Up</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #7041d8, #a78bfa);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .signup-box {
+            background: white;
+            width: 330px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #33333340;
+        }
+
+        h1 {
+            text-align: center;
+            color: #7041d8;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #7041d8;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #5125a8;
+        }
+
+        .message {
+            color: red;
+            font-size: 14px;
+        }
+
+        a {
+            color: #7041d8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="signup-box">
+
+        <h1>StudyFlow</h1>
+        <p>Create Your Account</p>
+
+        <form id="signupForm">
+
+            <input type="text" id="name"
+                placeholder="Full Name" required>
+
+            <input type="email" id="email"
+                placeholder="Email Address" required>
+
+            <input type="password" id="password"
+                placeholder="Create Password" required>
+
+            <input type="password" id="confirmPassword"
+                placeholder="Confirm Password" required>
+
+            <button type="submit">Create Account</button>
+
+            <p class="message" id="message"></p>
+
+        </form>
+
+        <p>Already have an account?
+            <a href="login.html">Login HereS</a>
+        </p>
+
+    </div>
+
+   <script>
+document.getElementById("signupForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const message = document.getElementById("message");
+
+    try {
+        const response = await fetch("/api/signup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ name, email, password })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            message.textContent = "Signup successful! Please login.";
+            message.style.color = "green";
+
+            setTimeout(() => {
+                window.location.href = "/login.html";
+            }, 1000);
+        } else {
+            message.textContent = result.error || "Signup failed.";
+            message.style.color = "red";
+        }
+
+    } catch (error) {
+        message.textContent = "Server connection failed.";
+        message.style.color = "red";
+    }
+});
+</script>

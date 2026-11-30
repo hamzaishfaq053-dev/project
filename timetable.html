@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timetable</title>
+    <link rel="stylesheet" href="style4.css">
+</head>
+<body>
+    <body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>🎓 StudyFlow</h1>
+            <p>Smart Study Planner</p>
+        </div>
+
+        <nav class="sidebar-nav">
+           
+            <a href="timetable.html" class="active">📅 Timetable</a>
+            
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <section class="welcome-banner">
+            <div class="welcome-content">
+                <h2>Study Timetable 📅</h2>
+                <p>Plan your weekly study schedule.</p>
+            </div>
+        </section>
+
+        <section class="dashboard-card">
+
+            <h2>Weekly Study Schedule</h2>
+<form id="timetableForm">
+    <h3>Add Study Schedule</h3>
+
+    <label for="timetableDay">Select Day</label>
+    <select id="timetableDay" required>
+        <option value="">Choose Day</option>
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+        <option>Sunday</option>
+    </select>
+
+    <label for="timetableSubject">Subject</label>
+    <input type="text" id="timetableSubject"
+           placeholder="Enter Subject" required>
+
+    <label for="timetableTime">Study Time</label>
+    <input type="time" id="timetableTime" required>
+
+    <button type="submit">Add to Timetable</button>
+</form>
+
+<div id="timetableMessage"></div>
+            <table>
+    <thead>
+        <tr>
+            <th>Day</th>
+            <th>Subject</th>
+            <th>Study Time</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody id="timetableList">
+        <!-- Timetable records will load from database -->
+    </tbody>
+</table>
+        </section>
+
+        <footer class="footer">
+            StudyFlow © 2026 | Timetable
+        </footer>
+
+    </main>
+
+</div>
+<script src="script4.js"></script>
+</body>
+</html>

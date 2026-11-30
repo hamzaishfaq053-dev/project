@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics</title>
+    <link rel="stylesheet" href="style4.css">
+      <script src="https://cdn.jsdelivr.net/npm/chart.js">
+
+      </script>
+</head>
+<body>
+   
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>🎓 StudyFlow</h1>
+            <p>Smart Study Planner</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index4.html">🏠 Dashboard</a>
+           
+            <a href="analytics.html" class="active">📊 Analytics</a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <section class="welcome-banner">
+            <div class="welcome-content">
+                <h2>Study Analytics 📊</h2>
+                <p>Track your learning performance.</p>
+            </div>
+        </section>
+
+        <section class="statistics-grid">
+
+            <article class="stat-card purple">
+                <div class="stat-icon">⏰</div>
+                <div>
+                    <h3>Total Study Hours</h3>
+                    <p>48h</p>
+                </div>
+            </article>
+
+            <article class="stat-card green">
+                <div class="stat-icon">✓</div>
+                <div>
+                    <h3>Tasks Completed</h3>
+                    <p>12</p>
+                </div>
+            </article>
+
+            <article class="stat-card orange">
+                <div class="stat-icon">🎯</div>
+                <div>
+                    <h3>Study Progress</h3>
+                    <p>78%</p>
+                </div>
+            </article>
+
+            <article class="stat-card pink">
+                <div class="stat-icon">📚</div>
+                <div>
+                    <h3>Total Subjects</h3>
+                    <p>6</p>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="dashboard-card">
+
+            <h2>Weekly Study Performance</h2>
+
+            <div class="chart-container">
+                <canvas id="analyticsChart"></canvas>
+            </div>
+
+        </section>
+
+        <section class="dashboard-card">
+            <h2>Performance Summary</h2>
+            <p>Your weekly study target is 35 hours.</p>
+            <p>You have completed 48 study hours.</p>
+            <p>Keep improving your daily study routine!</p>
+        </section>
+
+        <footer class="footer">
+            StudyFlow © 2026 | Analytics
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+    const ctx = document.getElementById("analyticsChart");
+
+    new Chart(ctx, {
+
+        type: "bar",
+
+        data: {
+
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+
+            datasets: [{
+
+                label: "Study Hours",
+
+                data: [3, 5, 4, 6, 8, 7, 6],
+
+                backgroundColor: "#7139ef",
+
+                borderRadius: 8
+
+            }]
+
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+
+    });
+</script>
+ 
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student study planner</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+ <link rel="stylesheet" href="style4.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   
+</head>
+<body>
+  
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>🎓 StudyFlow</h1>
+            <p>Student Study Planner</p>
+        </div>
+    
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="index4.html" class="active">🏠 Dashboard</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="login.html">Login</a>
+            <a href="task.html">☑️ Tasks</a>
+           <div class="nav-dropdown">
+    <button type="button" class="nav-drop-btn" id="studyToolsBtn">
+        Study Tools ▼
+    </button>
+
+    <div class="nav-dropdown-content" id="studyToolsMenu">
+        <a href="timetable.html">📅 Timetable</a>
+        <a href="assignment.html">📝 Assignments</a>
+        
+        <a href="studynote.html">📖 Study Notes</a>
+    </div>
+           </div>
+            <a href="analytics.html">▥ Analytics</a>
+            <a href="settings.html">⚙️ Settings</a>
+            <a href="login.html">⇥ Logout</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="books">📚🎓</div>
+            <h3>Dream Big...</h3>
+            <p>Study Smart...</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+    <!-- TOP BUTTONS -->
+    <div class="user-account">
+        <div class="header-actions">
+
+            <button id="themeToggle" aria-label="Toggle theme">☀️</button>
+
+            <button id="notificationButton" aria-label="Notifications">
+                🔔 <sup id="notificationCount">3</sup>
+            </button>
+
+            <div id="notificationPanel" class="notification-panel" hidden>
+                <h3>🔔 Notifications</h3>
+                <p>📚 Complete your pending study tasks.</p>
+                <p>⏰ Check your upcoming deadlines.</p>
+                <p>⭐ Keep working towards your goals!</p>
+            </div>
+
+            <div class="profile-menu">
+                <button id="profileButton" class="profile-button">
+                    <img src="profile.jpg" alt="Student Profile">
+                </button>
+
+                <div id="profileDropdown" class="profile-dropdown" hidden>
+                    <div class="profile-info">
+                        <strong>Student</strong>
+                        <small>StudyFlow Account</small>
+                    </div>
+                    <a href="settings.html#profileForm">👤 My Profile</a>
+                    <a href="settings.html#profileForm">✏️ Edit Profile</a>
+                    <a href="settings.html">⚙️ Settings</a>
+                    <hr>
+                    <button type="button" id="profileLogout">🚪 Logout</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FULL WIDTH SEARCH -->
+    <div class="search-box">
+        <span>⌕</span>
+        <input type="search" id="searchInput"
+               placeholder="Search anything...">
+        <div id="searchResults"></div>
+    </div>
+
+</header>
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+
+            <div class="welcome-content">
+
+                <h2>Welcome Back, Student! 👋</h2>
+
+                <p>
+                    Plan Smart. Study Better.
+                    Achieve More.
+                </p>
+
+            </div>
+
+            <div class="welcome-illustration">
+                <span>💡 📚 💻</span>
+                <h3>Your Goals<br>Our Priority!</h3>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="statistics-grid">
+
+            <article class="stat-card purple">
+
+                <div class="stat-icon">📖</div>
+
+                <div>
+                    <h3>Total Subjects</h3>
+                    <p id="totalSubjects">6</p>
+                    <small>↑ 1 New</small>
+                </div>
+
+            </article>
+
+
+            <article class="stat-card green">
+
+                <div class="stat-icon">✓</div>
+
+                <div>
+                    <h3>Completed Tasks</h3>
+                    <p id="completedTasks">12</p>
+                    <small>↑ 2 Tasks</small>
+                </div>
+
+            </article>
+
+
+            <article class="stat-card orange">
+
+                <div class="stat-icon">⌛</div>
+
+                <div>
+                    <h3>Study Hours</h3>
+                    <p id="studyHours">48h</p>
+                    <small>↑ 5h</small>
+                </div>
+
+            </article>
+
+
+            <article class="stat-card pink">
+
+                <div class="stat-icon">🏆</div>
+
+                <div>
+                    <h3>Overall Progress</h3>
+                    <p id="overallProgress">78%</p>
+
+                    <progress value="78" max="100"></progress>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- MIDDLE DASHBOARD -->
+        <section class="middle-grid">
+
+            <!-- WEEKLY PROGRESS -->
+            <article class="dashboard-card chart-card">
+
+                <div class="card-heading">
+                    <h2>📊 Weekly Study Progress</h2>
+                    <a href="analytics.html">View Details →</a>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="studyChart"></canvas>
+                </div>
+
+            </article>
+
+
+            <!-- CALENDAR -->
+            <article class="dashboard-card calendar-card">
+
+                <h2>📅 Study Calendar</h2>
+
+                <div class="calendar-heading">
+
+                    <button id="previousMonth">❮</button>
+
+                    <h3 id="monthTitle">November 2026</h3>
+
+                    <button id="nextMonth">❯</button>
+
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid">
+
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- POMODORO -->
+            <article class="dashboard-card timer-card">
+
+                <h2>⚡ Pomodoro Timer</h2>
+
+                <div class="timer-circle">
+
+                    <div>
+                        <h3 id="timerDisplay">25:00</h3>
+                        <p>Focus Time</p>
+                    </div>
+
+                </div>
+
+                <button id="startTimer">
+                    ▶️ Start Study
+                </button>
+
+                <button id="resetTimer">
+                    ↻ Reset
+                </button>
+
+            </article>
+
+        </section>
+
+
+        <!-- BOTTOM DASHBOARD -->
+        <section class="bottom-grid">
+
+
+            <!-- TODAY TASKS -->
+            <article class="dashboard-card tasks-card">
+
+                <div class="card-heading">
+
+                    <h2>☑️ Today's Tasks</h2>
+
+                    <button id="addTaskButton">
+                        + Add Task
+                    </button>
+
+                </div>
+
+                <div id="taskList">
+
+                    <label class="task-item">
+                        <input type="checkbox">
+                        <span>Study OSI Model – Computer Networks</span>
+                        <time>2:00 PM</time>
+                    </label>
+
+                    <label class="task-item">
+                        <input type="checkbox">
+                        <span>Complete Web Dev Assignment</span>
+                        <time>4:00 PM</time>
+                    </label>
+
+                    <label class="task-item">
+                        <input type="checkbox">
+                        <span>Revise Database Concepts</span>
+                        <time>7:00 PM</time>
+                    </label>
+
+                </div>
+
+            </article>
+
+
+            <!-- DEADLINES -->
+            <article class="dashboard-card deadline-card">
+
+                <div class="card-heading">
+                    <h2>◷ Upcoming Deadlines</h2>
+                    <a href="assignments.html">View All →</a>
+                </div>
+
+                <div class="deadline-item">
+                    <span>📅</span>
+                    <p>Web Dev Assignment</p>
+                    <time>Nov 20, 2026</time>
+                </div>
+
+                <div class="deadline-item">
+                    <span>📅</span>
+                    <p>Data Structures Exam</p>
+                    <time>Nov 25, 2026</time>
+                </div>
+
+            </article>
+
+
+            <!-- REMINDERS -->
+            <aside class="dashboard-card reminder-card">
+
+                <h2>🔔 Quick Reminders</h2>
+              <form id="reminderForm">
+                <input type="text" id="reminderInput" plceholder="Write your reminder..."
+                required>
+                <button type="submit">
+                    + ADD Reminder
+                </button>
+
+             </form>
+
+                <div id="reminderList">
+
+                    <p>
+                        ⭐ Don't forget to take regular
+                        breaks and stay hydrated!
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- ADD TASK DIALOG -->
+        <dialog id="taskDialog">
+
+            <form id="taskForm">
+
+                <h2>Add New Task</h2>
+
+                <label for="taskName">Task Name</label>
+                <input type="text" id="taskName" required>
+
+                <label for="taskSubject">Subject</label>
+                <input type="text" id="taskSubject" required>
+
+                <label for="taskDate">Deadline</label>
+                <input type="date" id="taskDate" required>
+
+                <button type="submit">Save Task</button>
+
+                <button type="button" id="closeDialog">
+                    Cancel
+                </button>
+
+            </form>
+
+        </dialog>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>
+                StudyFlow © 2026 |
+                Smart Student Study Planner
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+<script src="script4.js"></script>
+
+</body>
+</html>
